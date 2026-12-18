@@ -85,7 +85,7 @@ API documentation is available at http://127.0.0.1:8000/docs.
 ## Repository
 
 ```text
-weather-energy-forecasting/
+weather_energy_price_repository/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
