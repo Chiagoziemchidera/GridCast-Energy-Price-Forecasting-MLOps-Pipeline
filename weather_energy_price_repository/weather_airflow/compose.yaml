@@ -1,0 +1,24 @@
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports:
+      - "127.0.0.1:8087:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__AUTH_MANAGER: airflow.api_fastapi.auth.managers.simple.simple_auth_manager.SimpleAuthManager
+      PGHOST: host.docker.internal
+      PGPORT: "5434"
+      PGDATABASE: weather_energy_dev
+      PGUSER: weather_admin
+      WEATHER_PROJECT_DIR: /opt/weather/project
+    volumes:
+      - ..:/opt/weather/project
+      - ./dags:/opt/airflow/dags:ro
+      - airflow_state:/opt/airflow
+      - ./secrets:/run/weather-secrets:ro
+    restart: unless-stopped
+volumes:
+  airflow_state:
