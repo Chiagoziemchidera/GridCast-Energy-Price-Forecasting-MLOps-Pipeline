@@ -1,4 +1,4 @@
-# German Energy Price Forecasting
+# Energy Price Forecasting & MLOps Pipeline
 
 An end-to-end data engineering and machine learning project for forecasting German day-ahead electricity prices in EUR/MWh. The platform combines hourly weather, electricity demand and generation by technology to investigate price drivers and produce 7-day and 14-day forecasts. It stores observations, forecast versions and evaluation scores in PostgreSQL and exposes results through FastAPI.
 
@@ -15,23 +15,7 @@ Historical data begins in January 2020. The reported aligned extract contained 6
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Open-Meteo] --> C[Python ingestion]
-    B[ENTSO-E] --> C
-    C --> D[(PostgreSQL)]
-    D --> E[Alignment and features]
-    E --> F[Model selection and forecasts]
-    F --> G[(Forecasts and scores)]
-    D --> H[Actuals evaluation]
-    H --> G
-    G --> I[FastAPI]
-    D --> I
-    I --> J[Dashboard clients]
-    K[Airflow] -. schedules .-> C
-    K -. orchestrates .-> F
-    K -. monitors .-> L[Freshness and failure alerts]
-```
+<img width="1920" height="819" alt="Weather–Energy Forecasting Platform" src="https://github.com/user-attachments/assets/7d478657-f1a1-4343-bedb-db94c8ccfa01" />
 
 ## Data engineering
 
@@ -61,7 +45,7 @@ Historical price relationship experiment:
 | Plus load and generation | 9.75 | 18.11 |
 | Plus load, generation and weather | 9.99 | 18.28 |
 
-Generation improved MAE by 3.44% against the price-history baseline in this experiment. Adding weather did not improve MAE further. This is a historical relationship check and does not establish achievable 14-day accuracy.
+Generation improved MAE by 3.44% against the price-history baseline in this experiment. Adding weather did not improve MAE further.
 
 Selected V3 held-out multi-horizon results:
 
@@ -74,7 +58,7 @@ Selected V3 held-out multi-horizon results:
 | Offshore wind (MW) | 2,006.91 | 2,552.23 | 21.37% |
 | Onshore wind (MW) | 8,896.59 | 13,394.46 | 33.58% |
 
-The selected V3 price method used target history. Results vary by period, lead and available observations. These reported experiments do not establish production performance.
+The selected V3 price method used target history. Results vary by period, lead and available observations.
 
 ## Scheduling and serving
 
@@ -95,6 +79,8 @@ python -m uvicorn weather_api:app --app-dir src --host 127.0.0.1 --port 8000
 ```
 
 API documentation is available at http://127.0.0.1:8000/docs.
+
+<img width="902" height="387" alt="Screenshot 2026-12-18 122547" src="https://github.com/user-attachments/assets/1a42f98b-7195-4270-957a-3be276a1412f" />
 
 ## Repository
 
@@ -147,5 +133,3 @@ The repository bundle includes additional pilot, inspection and backtesting scri
 ## Tools
 
 Python, PostgreSQL, SQL, pandas, NumPy, scikit-learn, psycopg, Apache Airflow, Docker, FastAPI, Uvicorn, ENTSO-E Transparency Platform and Open-Meteo.
-
-Keep credentials, API tokens, raw payloads, local logs and model artifacts out of Git.
